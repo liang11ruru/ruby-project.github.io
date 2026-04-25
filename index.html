@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby | Finance & Data Analytics Portfolio</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 双字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        bgMain: '#eff6ff' // 浅蓝 blue-50 背景
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* 卡片悬浮上浮 */
+            .hover-lift {
+                @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-lg;
+            }
+            /* 渐入动画 */
+            .fade-in {
+                animation: fadeIn 0.6s ease-in-out;
+            }
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-bgMain text-gray-800">
+    <!-- 顶部固定导航栏 -->
+    <nav class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif font-bold text-xl text-primary">RUBY</a>
+            <!-- 桌面端菜单 -->
+            <div class="hidden md:flex gap-6">
+                <a href="#portfolio" class="hover:text-primary transition-colors">Portfolio</a>
+                <a href="#notes" class="hover:text-primary transition-colors">Study Notes</a>
+            </div>
+            <!-- 移动端汉堡按钮 -->
+            <button id="menuBtn" class="md:hidden text-xl">
+                ☰
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 bg-white">
+            <div class="flex flex-col gap-3">
+                <a href="#portfolio" class="hover:text-primary">Portfolio</a>
+                <a href="#notes" class="hover:text-primary">Study Notes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头像+名字 简约首页 -->
+    <section class="container mx-auto px-4 py-16 flex flex-col items-center fade-in">
+        <div class="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+            <img src="avatar.jpg" alt="Ruby Avatar" class="w-full h-full object-cover">
+        </div>
+        <h1 class="font-serif text-3xl font-bold mt-4">Ruby</h1>
+        <p class="text-gray-500 mt-2">Finance & Data Analytics</p>
+    </section>
+
+    <!-- 作品集 + 分类筛选 -->
+    <section id="portfolio" class="container mx-auto px-4 py-10">
+        <h2 class="font-serif text-2xl font-bold text-center mb-8">Portfolio</h2>
+        <!-- 筛选按钮 -->
+        <div class="flex justify-center gap-3 mb-10 flex-wrap">
+            <button data-filter="all" class="filter-btn px-4 py-2 rounded bg-primary text-white">All</button>
+            <button data-filter="finance" class="filter-btn px-4 py-2 rounded bg-gray-200">Finance</button>
+            <button data-filter="data" class="filter-btn px-4 py-2 rounded bg-gray-200">Data</button>
+            <button data-filter="thesis" class="filter-btn px-4 py-2 rounded bg-gray-200">Thesis</button>
+        </div>
+
+        <!-- 2个你真实项目卡片 -->
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- 项目1：阳光商城价格抽查报告 -->
+            <div class="project-card bg-white p-6 rounded-xl shadow hover-lift fade-in" data-category="finance">
+                <span class="text-xs bg-blue-100 text-primary px-2 py-1 rounded">Finance</span>
+                <h3 class="font-semibold text-lg mt-3 mb-2">
+                    Mall Price Inspection Report
+                </h3>
+                <p class="text-sm text-gray-600 mb-3">
+                    阳光商城价格抽查报告-生活日用
+                </p>
+                <a href="阳光商城价格抽查报告-生活日用.pdf" target="_blank" 
+                   class="text-primary text-sm font-medium">
+                    View PDF →
+                </a>
+            </div>
+
+            <!-- 项目2：Global Happiness PowerBI报表 -->
+            <div class="project-card bg-white p-6 rounded-xl shadow hover-lift fade-in" data-category="data">
+                <span class="text-xs bg-sky-100 text-sky-600 px-2 py-1 rounded">Power BI</span>
+                <h3 class="font-semibold text-lg mt-3 mb-2">
+                    Global Happiness Dashboard
+                </h3>
+                <p class="text-sm text-gray-600 mb-3">
+                    Global Happiness power bi可视化报表
+                </p>
+                <a href="Global Happiness power bi可视化报表.pdf" target="_blank" 
+                   class="text-primary text-sm font-medium">
+                    View PDF →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习笔记版块（预留后期加文件） -->
+    <section id="notes" class="container mx-auto px-4 py-16">
+        <h2 class="font-serif text-2xl font-bold text-center mb-8">Study Notes</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-5 rounded-xl shadow hover-lift">
+                <h4 class="font-medium">Finance Professional Notes</h4>
+                <p class="text-sm text-gray-500 mt-2">Financial & Tax Knowledge Summary</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow hover-lift">
+                <h4 class="font-medium">Data Analytics Notes</h4>
+                <p class="text-sm text-gray-500 mt-2">Excel / Power BI / Data Analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary/90 text-white text-center py-6 text-sm">
+        © Ruby | Finance & Data Analytics Portfolio
+    </footer>
+
+    <!-- 交互JS：菜单+筛选 -->
+    <script>
+        // 汉堡菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 分类筛选
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary','text-white');
+                    b.classList.add('bg-gray-200');
+                });
+                btn.classList.add('bg-primary','text-white');
+
+                const filterVal = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if(filterVal === "all" || card.dataset.category === filterVal){
+                        card.style.display = "block";
+                    }else{
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
